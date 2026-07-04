@@ -151,6 +151,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 /* ============ Aurora Hero ============ */
@@ -178,7 +183,7 @@ html {
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.5;
-  will-change: transform, margin;
+  will-change: transform;
 }
 
 .aurora-blob--1 {
@@ -547,7 +552,7 @@ html {
 /* ============ Feature cards ============ */
 .aurora-features {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 1.5rem;
   perspective: 1200px;
 }
@@ -864,6 +869,7 @@ html {
   }
   .aurora-features {
     perspective: none;
+    grid-template-columns: 1fr;
   }
   .aurora-feature .aurora-icon,
   .aurora-feature h3,
