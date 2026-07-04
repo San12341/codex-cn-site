@@ -28,7 +28,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/openai/codex/tree/main/docs',
         },
         blog: false,
         theme: {

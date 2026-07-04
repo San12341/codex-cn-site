@@ -849,6 +849,13 @@ body {
   color: var(--aurora-dim);
 }
 
+/* 移动端隐藏 Footer */
+@media (max-width: 996px) {
+  .footer {
+    display: none !important;
+  }
+}
+
 /* ============ Reveal animation ============ */
 .aurora-reveal {
   opacity: 0;
