@@ -41,7 +41,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/og-image.svg',
     colorMode: {
-      defaultMode: 'dark',
+      defaultMode: 'light',
       respectPrefersColorScheme: false,
     },
     metadata: [
