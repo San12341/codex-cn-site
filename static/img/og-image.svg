@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0D1117"/>
+  <!-- 顶部装饰线 -->
+  <rect x="0" y="0" width="1200" height="4" fill="#10A37F"/>
+
+  <!-- Logo 区 -->
+  <rect x="80" y="180" width="80" height="80" rx="18" fill="#161B22" stroke="#10A37F" stroke-width="1.5" stroke-opacity="0.4"/>
+  <path d="M100 210 L118 228 L100 246" stroke="#10A37F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="128" y1="244" x2="148" y2="244" stroke="#10A37F" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 标题 -->
+  <text x="80" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="800" fill="#F0F6FC">Codex 中文社区</text>
+
+  <!-- 副标题 -->
+  <text x="80" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#8B949E">OpenAI Codex CLI · 中文文档 · 安装教程 · 使用指南</text>
+
+  <!-- 底部标签 -->
+  <rect x="80" y="460" width="120" height="36" rx="18" fill="#10A37F" fill-opacity="0.12" stroke="#10A37F" stroke-opacity="0.3"/>
+  <text x="140" y="484" font-family="monospace" font-size="14" fill="#10A37F" text-anchor="middle" font-weight="600">Open Source</text>
+
+  <rect x="212" y="460" width="100" height="36" rx="18" fill="#10A37F" fill-opacity="0.12" stroke="#10A37F" stroke-opacity="0.3"/>
+  <text x="262" y="484" font-family="monospace" font-size="14" fill="#10A37F" text-anchor="middle" font-weight="600">MIT 协议</text>
+
+  <rect x="324" y="460" width="140" height="36" rx="18" fill="#10A37F" fill-opacity="0.12" stroke="#10A37F" stroke-opacity="0.3"/>
+  <text x="394" y="484" font-family="monospace" font-size="14" fill="#10A37F" text-anchor="middle" font-weight="600">终端原生 AI 编程</text>
+</svg>

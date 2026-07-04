@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D1117"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" stroke="#10A37F" stroke-opacity="0.3"/>
+  <!-- 终端窗口风格 -->
+  <path d="M16 22 L24 30 L16 38" stroke="#10A37F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="28" y1="40" x2="44" y2="40" stroke="#10A37F" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+</svg>
