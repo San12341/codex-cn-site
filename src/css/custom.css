@@ -979,3 +979,293 @@ body {
   color: #c4b5fd;
   box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35), 0 0 0 4px rgba(99, 102, 241, 0.1);
 }
+
+/* ====================================================== */
+/* ============ 文档页主题：单主色 + 中性分层 ============ */
+/* ====================================================== *
+ * 颜色角色分工（亮色）：
+ *   主色     indigo-600 #4F46E5  → 当前位置（nav active、toc active、链接）
+ *   浅主色   indigo-50  #EEF2FF  → 选中态背景
+ *   主色边框 indigo-200 #C7D2FE  → 选中态边框
+ *   中性边框 slate-200 #E2E8F0   → 卡片/代码块/表格边框
+ *   页面背景 white      #FFFFFF
+ *   表面色   slate-50   #F8FAFC  → 代码块/侧栏底色（轻微分层）
+ *   正文     slate-900  #0F172A
+ *   次文本   slate-500  #64748B
+ *   弱文本   slate-400  #94A3B8
+ *   功能色   仅用于 admonition 左边框：info=sky / tip=emerald / warn=amber / danger=red
+ *   代码语法 独立一套低饱和色，不与品牌色混用
+ */
+
+:root {
+  /* —— 单一品牌主色（文档区统一） —— */
+  --doc-primary:        #4F46E5;
+  --doc-primary-hover:  #4338CA;
+  --doc-primary-soft:   #EEF2FF;
+  --doc-primary-border: #C7D2FE;
+
+  /* —— 中性色阶 —— */
+  --doc-bg:        #FFFFFF;
+  --doc-surface:   #F8FAFC;
+  --doc-border:    #E2E8F0;
+  --doc-border-strong: #CBD5E1;
+  --doc-text:      #0F172A;
+  --doc-text-sub:  #475569;
+  --doc-text-muted:#64748B;
+  --doc-text-dim:  #94A3B8;
+}
+
+[data-theme='dark'] {
+  --doc-primary:        #818CF8;
+  --doc-primary-hover:  #A5B4FC;
+  --doc-primary-soft:   rgba(129, 140, 248, 0.10);
+  --doc-primary-border: rgba(129, 140, 248, 0.30);
+
+  --doc-bg:        var(--ifm-background-color);
+  --doc-surface:   #0E1424;
+  --doc-border:    rgba(148, 163, 184, 0.14);
+  --doc-border-strong: rgba(148, 163, 184, 0.28);
+  --doc-text:      #E2E8F0;
+  --doc-text-sub:  #CBD5E1;
+  --doc-text-muted:#94A3B8;
+  --doc-text-dim:  #64748B;
+}
+
+/* ---- 文档正文最大宽度 ---- */
+.docMainContainer_src-theme-DocPage-styles-module .container {
+  max-width: 820px !important;
+}
+
+/* ---- Markdown 标题：纯文字，仅字重字距 ---- */
+.markdown h1 { letter-spacing: -0.02em; }
+.markdown h2 { letter-spacing: -0.015em; }
+.markdown h3 { letter-spacing: -0.01em; color: var(--ifm-heading-color); }
+
+/* ---- 链接：单一主色，hover 加深，无下划线动画 ---- */
+.markdown a {
+  color: var(--doc-primary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.markdown a:hover {
+  color: var(--doc-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- 行内 code：中性色，不抢主色 ---- */
+.markdown :not(pre) > code {
+  background: var(--doc-surface);
+  border: 1px solid var(--doc-border);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font-size: 0.875em;
+  color: var(--doc-text);
+}
+[data-theme='dark'] .markdown :not(pre) > code {
+  background: rgba(148, 163, 184, 0.10);
+  border-color: var(--doc-border);
+  color: var(--doc-text);
+}
+
+/* ---- 代码块：浅边框 + 圆角，无渐变装饰 ---- */
+.theme-code-block {
+  border: 1px solid var(--doc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.theme-code-block::before { display: none !important; }
+
+/* 代码块背景统一为中性 surface 色 */
+.theme-code-block pre {
+  background: var(--doc-surface) !important;
+}
+
+/* —— 代码语法：独立低饱和色系，不与品牌主色冲突 —— */
+/* 覆盖 prism github 默认（红色命令/青参数/暖灰注释） */
+:root {
+  --code-token-comment:   #94A3B8;  /* slate-400  冷灰，不发黄 */
+  --code-token-punctuation: #94A3B8;
+  --code-token-text:      #334155;  /* slate-700  命令/普通文本 */
+  --code-token-keyword:   #7C3AED;  /* violet-600 关键字 */
+  --code-token-function:  #2563EB;  /* blue-600   函数 */
+  --code-token-string:    #059669;  /* emerald-600 字符串 */
+  --code-token-number:    #D97706;  /* amber-600  数字（少出现） */
+  --code-token-tag:       #2563EB;
+  --code-token-attr:      #0891B2;  /* cyan-600   参数/属性 */
+  --code-token-deleted:   #DC2626;
+  --code-token-inserted:  #059669;
+}
+
+[data-theme='dark'] {
+  --code-token-comment:   #64748B;
+  --code-token-punctuation: #64748B;
+  --code-token-text:      #E2E8F0;
+  --code-token-keyword:   #C4B5FD;
+  --code-token-function:  #93C5FD;
+  --code-token-string:    #6EE7B7;
+  --code-token-number:    #FCD34D;
+  --code-token-tag:       #93C5FD;
+  --code-token-attr:      #67E8F9;
+  --code-token-deleted:   #FCA5A5;
+  --code-token-inserted:  #6EE7B7;
+}
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata,
+.token.punctuation { color: var(--code-token-comment) !important; }
+
+.token.tag, .token.selector, .token.keyword,
+.token.boolean, .token.atrule, .token.important { color: var(--code-token-keyword) !important; }
+
+.token.function, .token.class-name { color: var(--code-token-function) !important; }
+
+.token.string, .token.char, .token.attr-value, .token.regex,
+.token.variable, .token.inserted { color: var(--code-token-string) !important; }
+
+.token.number, .token.constant, .token.symbol { color: var(--code-token-number) !important; }
+
+.token.attr-name, .token.property, .token.operator,
+.token.entity, .token.url, .token.namespace { color: var(--code-token-attr) !important; }
+
+.token.deleted { color: var(--code-token-deleted) !important; }
+
+/* bash 命令名（prism 把 command 标为红色，覆盖为中性文本色） */
+.language-bash .token.command,
+.language-shell .token.command,
+.token.command { color: var(--code-token-text) !important; }
+
+/* ---- 表格：中性圆角，表头浅灰 ---- */
+/* Docusaurus 默认 table{display:block} 会让边框撑满父容器宽度。
+   关键修复：用 display:inline-table 让 table 按内容宽度收缩，
+   外包一层 div 处理超宽表格的横向滚动。 */
+.markdown table {
+  display: inline-table;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid var(--doc-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  table-layout: auto;
+}
+.markdown table thead { background: var(--doc-surface); }
+.markdown table thead th {
+  border-bottom: 1px solid var(--doc-border);
+  font-weight: 700;
+  color: var(--doc-text);
+}
+.markdown table tr:hover td { background: var(--doc-surface); }
+
+/* ---- 引用块：中性左边框 ---- */
+.markdown blockquote {
+  border-left: 3px solid var(--doc-border-strong);
+  background: var(--doc-surface);
+  border-radius: 0 8px 8px 0;
+  padding: 0.8rem 1.2rem;
+  color: var(--doc-text-sub);
+}
+[data-theme='dark'] .markdown blockquote {
+  border-left-color: var(--doc-border-strong);
+  background: var(--doc-surface);
+}
+
+/* ---- Admonition：纯浅底 + 单色左边框（功能色，不抢主色） ---- */
+/* 覆盖 Docusaurus 注入的 --ifm-alert-background-color（默认每种类型各一种淡色底） */
+:root {
+  --ifm-alert-background-color:          transparent !important;
+  --ifm-alert-background-color-highlight:transparent !important;
+}
+.admonition {
+  border-radius: 10px !important;
+  border: 1px solid var(--doc-border) !important;
+  border-left-width: 4px !important;
+  box-shadow: none !important;
+  background: var(--doc-surface) !important;
+  --ifm-alert-background-color:           transparent !important;
+  --ifm-alert-background-color-highlight: transparent !important;
+}
+.admonition .admonition-heading,
+.admonition .admonition-content,
+.admonition .admonition-content > *,
+.admonition .admonition-heading > * {
+  background: transparent !important;
+}
+.admonition_xJq3 { background: var(--doc-surface) !important; }
+
+.admonition.admonition-note,
+.admonition.admonition-info    { border-left-color: #0EA5E9 !important; }  /* sky-500 */
+.admonition.admonition-tip,
+.admonition.admonition-success { border-left-color: #10B981 !important; }  /* emerald-500 */
+.admonition.admonition-warning,
+.admonition.admonition-caution { border-left-color: #F59E0B !important; }  /* amber-500 */
+.admonition.admonition-danger  { border-left-color: #EF4444 !important; }  /* red-500 */
+
+/* ---- 左侧边栏：单一主色 active 态 ---- */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--doc-border) !important;
+  background: var(--doc-bg);
+}
+.menu__link {
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.menu__link:hover {
+  background: var(--doc-surface);
+  color: var(--doc-primary);
+}
+.menu__link--active {
+  background: var(--doc-primary-soft);
+  color: var(--doc-primary);
+  font-weight: 600;
+}
+.menu__list-item-collapsible .menu__link,
+.menu__link--sublist { font-weight: 700; color: var(--doc-text); }
+
+/* ---- 右侧目录：主色高亮，弱化非活动项 ---- */
+.table-of-contents { border-left: 1px solid var(--doc-border); }
+.table-of-contents__link {
+  color: var(--doc-text-muted);
+  border-left: 2px solid transparent;
+  padding-left: 0.5rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+.table-of-contents__link:hover { color: var(--doc-primary); }
+.table-of-contents__link--active {
+  color: var(--doc-primary);
+  font-weight: 600;
+  border-left-color: var(--doc-primary);
+}
+
+/* ---- 文档分页器：极简卡片 ---- */
+.pagination-nav__link {
+  border: 1px solid var(--doc-border) !important;
+  border-radius: 12px !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pagination-nav__link:hover {
+  border-color: var(--doc-primary-border) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+.pagination-nav__link .pagination-nav__label {
+  color: var(--doc-primary);
+  font-weight: 600;
+}
+
+/* ---- HR：中性细线 ---- */
+.markdown hr {
+  border: 0;
+  height: 1px;
+  background: var(--doc-border);
+  margin: 2.5rem 0;
+}
+
+/* ---- 文档图片：中性阴影 ---- */
+.markdown img {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+[data-theme='dark'] .markdown img {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
