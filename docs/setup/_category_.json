@@ -1,0 +1,9 @@
+{
+  "label": "环境准备",
+  "position": 0,
+  "link": {
+    "type": "generated-index",
+    "title": "环境准备",
+    "description": "开始使用 Codex 前，先搭建好编程环境——Git、Node.js、Python 与 VS Code 的安装与国内加速配置。"
+  }
+}

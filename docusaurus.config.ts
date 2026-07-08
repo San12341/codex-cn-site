@@ -58,6 +58,12 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
+          sidebarId: 'setup',
+          position: 'left',
+          label: '环境准备',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'cli',
           position: 'left',
           label: 'Codex CLI',
@@ -87,6 +93,15 @@ const config: Config = {
     footer: {
       style: 'dark',
       links: [
+        {
+          title: '环境准备',
+          items: [
+            {label: 'Git', to: '/docs/setup/git'},
+            {label: 'Node.js', to: '/docs/setup/nodejs'},
+            {label: 'Python', to: '/docs/setup/python'},
+            {label: 'VS Code', to: '/docs/setup/vscode'},
+          ],
+        },
         {
           title: 'Codex CLI',
           items: [

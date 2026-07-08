@@ -1,6 +1,14 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
+  // 环境准备侧边栏
+  setup: [
+    'setup/git',
+    'setup/nodejs',
+    'setup/python',
+    'setup/vscode',
+  ],
+
   // Codex CLI 侧边栏
   cli: [
     {
