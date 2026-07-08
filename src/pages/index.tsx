@@ -449,8 +449,8 @@ const features = [
   {
     icon: IconBolt,
     title: '终端原生执行',
-    desc: '不只是生成代码片段——能执行命令、运行测试、修改文件、查看 git diff。真正的工程化 AI 协作。',
-    tag: 'CLI Native',
+    desc: 'CLI 在终端中执行命令、运行测试、修改文件；App 提供可视化界面和多线程并行。两种形态共享同一个底层引擎。',
+    tag: 'CLI + App',
   },
   {
     icon: IconGlobe,
@@ -500,7 +500,7 @@ export default function Home(): React.ReactElement {
 
             <Reveal>
               <p className="aurora-hero-sub">
-                在终端中原生运行的 AI 编程助手。理解你的项目，生成代码，修复 bug——像有一个永远在线的搭档。
+                OpenAI 出品的 AI 编程助手——终端 CLI 工具与桌面 App 应用双形态。理解你的项目，生成代码，修复 bug，多线程并行——像有一个永远在线的搭档。
               </p>
             </Reveal>
 
@@ -514,13 +514,13 @@ export default function Home(): React.ReactElement {
 
             <Reveal>
               <div className="aurora-actions">
-                <GlowButton to="/docs/getting-started" variant="primary">
-                  开始使用
+                <GlowButton to="/docs/cli/getting-started" variant="primary">
+                  开始使用 CLI
                   {IconArrowRight}
                 </GlowButton>
-                <GlowButton to="/docs/getting-started" variant="secondary">
+                <GlowButton to="/docs/app/overview" variant="secondary">
                   {IconDoc}
-                  查看文档
+                  了解 Codex App
                 </GlowButton>
               </div>
             </Reveal>
@@ -612,7 +612,7 @@ export default function Home(): React.ReactElement {
         {/* ===== Stats ===== */}
         <div className="aurora-stats">
           <Reveal>
-            <StatItem target={50000} suffix="K+" label="GitHub Stars" />
+            <StatItem target={2} suffix=" 种" label="CLI + App" />
           </Reveal>
           <Reveal>
             <StatItem target={3} suffix="+" label="审批模式" />
@@ -636,9 +636,13 @@ export default function Home(): React.ReactElement {
           </Reveal>
           <Reveal>
             <div className="aurora-actions" style={{position: 'relative'}}>
-              <GlowButton to="/docs/getting-started" variant="primary">
+              <GlowButton to="/docs/cli/getting-started" variant="primary">
                 {IconRocket}
-                快速开始
+                快速开始 CLI
+              </GlowButton>
+              <GlowButton to="/docs/app/overview" variant="secondary">
+                {IconDoc}
+                下载 Codex App
               </GlowButton>
               <GlowButton href="https://github.com/openai/codex" variant="secondary">
                 {IconUsers}

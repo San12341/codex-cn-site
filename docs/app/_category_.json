@@ -1,0 +1,9 @@
+{
+  "label": "Codex App",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "Codex App",
+    "description": "Codex 桌面应用——可视化界面、多线程并行、Worktree、自动化与 Git 集成。"
+  }
+}

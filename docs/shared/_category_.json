@@ -1,0 +1,9 @@
+{
+  "label": "共享概念",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "共享概念",
+    "description": "Codex CLI 与 Codex App 通用的核心概念——安全沙箱、认证、配置、MCP 与 Skills。"
+  }
+}

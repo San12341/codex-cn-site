@@ -11,7 +11,7 @@ Codex CLI 本身是开源免费的（MIT 许可证）。使用 OpenAI 的模型�
 
 ## 国内能使用吗？
 
-可以。安装时使用 npm 镜像源加速，API 访问可配置代理或使用第三方兼容服务。详见[安装指南](/docs/installation)。
+可以。安装时使用 npm 镜像源加速，API 访问可配置代理或使用第三方兼容服务。详见[CLI 安装指南](/docs/cli/installation)或[App 安装指南](/docs/app/installation)。
 
 ## 和 GitHub Copilot 有什么区别？
 

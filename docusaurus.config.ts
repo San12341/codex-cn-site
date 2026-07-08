@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Codex 中文社区',
-  tagline: 'OpenAI Codex CLI 中文文档、安装教程与使用指南',
+  tagline: 'OpenAI Codex 中文文档——CLI 终端工具与 App 桌面应用的完整安装教程、配置参考与使用指南',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -44,8 +44,8 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     metadata: [
-      {name: 'description', content: 'Codex CLI 中文文档与安装教程：覆盖安装、配置、模型选择、MCP、提示词工程与使用技巧，帮助中文用户快速上手 OpenAI Codex。'},
-      {name: 'keywords', content: 'Codex, Codex CLI, Codex 中文, Codex 中文文档, Codex 安装教程, OpenAI Codex, AI 编程, 代码助手, terminal agent, codex app'},
+      {name: 'description', content: 'Codex 中文文档：覆盖 Codex CLI 终端工具与 Codex App 桌面应用的安装、配置、模型选择、MCP、提示词工程与使用技巧，帮助中文用户快速上手 OpenAI Codex。'},
+      {name: 'keywords', content: 'Codex, Codex CLI, Codex App, Codex 中文, Codex 中文文档, Codex 安装教程, OpenAI Codex, AI 编程, 代码助手, terminal agent, desktop app'},
       // 国内搜索引擎收录验证（部署后替换为你自己的验证码）
       // {name: 'baidu-site-verification', content: 'codeva-XXXXXXXX'},
       // {name: 'sogou_site_verification', content: 'XXXXXXXX'},
@@ -58,15 +58,21 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'docs',
+          sidebarId: 'cli',
           position: 'left',
-          label: '文档',
+          label: 'Codex CLI',
         },
         {
           type: 'docSidebar',
-          sidebarId: 'guides',
+          sidebarId: 'app',
           position: 'left',
-          label: '指南',
+          label: 'Codex App',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'shared',
+          position: 'left',
+          label: '核心概念',
         },
         {to: '/faq', label: 'FAQ', position: 'left'},
         {
@@ -82,20 +88,30 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '文档',
+          title: 'Codex CLI',
           items: [
-            {label: '快速开始', to: '/docs/getting-started'},
-            {label: '安装指南', to: '/docs/installation'},
-            {label: '配置', to: '/docs/configuration'},
-            {label: 'CLI 参考', to: '/docs/cli-reference'},
+            {label: '快速开始', to: '/docs/cli/getting-started'},
+            {label: '安装指南', to: '/docs/cli/installation'},
+            {label: 'CLI 参考', to: '/docs/cli/cli-reference'},
+            {label: '故障排除', to: '/docs/cli/troubleshooting'},
           ],
         },
         {
-          title: '指南',
+          title: 'Codex App',
           items: [
-            {label: '提示词工程', to: '/docs/guides/prompting'},
-            {label: 'MCP 集成', to: '/docs/guides/mcp'},
-            {label: '自定义指令', to: '/docs/guides/instructions'},
+            {label: '概览', to: '/docs/app/overview'},
+            {label: '安装指南', to: '/docs/app/installation'},
+            {label: '核心功能', to: '/docs/app/features'},
+            {label: 'Worktree', to: '/docs/app/worktrees'},
+          ],
+        },
+        {
+          title: '核心概念',
+          items: [
+            {label: '安全沙箱', to: '/docs/shared/sandbox'},
+            {label: '认证方式', to: '/docs/shared/auth'},
+            {label: 'MCP 集成', to: '/docs/shared/mcp'},
+            {label: 'Agent Skills', to: '/docs/shared/skills'},
           ],
         },
         {
@@ -104,13 +120,6 @@ const config: Config = {
             {label: 'GitHub', href: 'https://github.com/openai/codex'},
             {label: 'Discord', href: 'https://discord.gg/openai'},
             {label: 'FAQ', to: '/faq'},
-          ],
-        },
-        {
-          title: '上游',
-          items: [
-            {label: 'OpenAI Codex', href: 'https://github.com/openai/codex'},
-            {label: 'OpenAI', href: 'https://openai.com'},
           ],
         },
       ],
@@ -155,10 +164,10 @@ const config: Config = {
                     },
                     {
                       '@type': 'SoftwareApplication',
-                      'name': 'Codex CLI',
+                      'name': 'Codex',
                       'applicationCategory': 'DeveloperApplication',
                       'operatingSystem': 'Linux, macOS, Windows',
-                      'description': 'OpenAI 开源的 AI 编程命令行工具，支持终端交互、代码生成、自动修复等功能。',
+                      'description': 'OpenAI Codex——包含终端 CLI 工具和桌面 App 应用的 AI 编程助手，支持终端交互、多线程并行、Worktree 管理、自动化任务与代码生成。',
                       'url': 'https://github.com/openai/codex',
                       'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                       'license': 'https://github.com/openai/codex/blob/main/LICENSE',
