@@ -1,0 +1,8 @@
+{
+  "label": "实战案例",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "14 个可复现的 Codex 实战案例，覆盖 Skill、MCP、浏览器自动化、知识库、团队协作、远程排障和 CI 自动修复。"
+  }
+}

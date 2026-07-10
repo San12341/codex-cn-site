@@ -1,6 +1,17 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 const sidebars: SidebarsConfig = {
+  // 新手教程侧边栏
+  tutorial: [
+    'tutorial/learning-path',
+    'tutorial/entry-map',
+    'tutorial/subscribe',
+    'tutorial/first-task',
+    'tutorial/daily-workflow',
+    'tutorial/mobile',
+    'tutorial/third-party',
+  ],
+
   // 环境准备侧边栏
   setup: [
     'setup/git',
@@ -56,6 +67,25 @@ const sidebars: SidebarsConfig = {
     'shared/config-file',
     'shared/mcp',
     'shared/skills',
+  ],
+
+  // 实战案例侧边栏
+  examples: [
+    'examples/overview',
+    'examples/ppt-skill',
+    'examples/drawio-mcp',
+    'examples/playwright-mcp',
+    'examples/hyperframes',
+    'examples/obsidian',
+    'examples/feishu-cli',
+    'examples/llm-wiki',
+    'examples/figma-mcp',
+    'examples/notion-mcp',
+    'examples/dkfile',
+    'examples/remote-bugfix',
+    'examples/chrome-browser',
+    'examples/github-actions',
+    'examples/clinical-review',
   ],
 };
 

@@ -58,6 +58,12 @@ const config: Config = {
       items: [
         {
           type: 'docSidebar',
+          sidebarId: 'tutorial',
+          position: 'left',
+          label: '新手教程',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'setup',
           position: 'left',
           label: '环境准备',
@@ -80,6 +86,12 @@ const config: Config = {
           position: 'left',
           label: '核心概念',
         },
+        {
+          type: 'docSidebar',
+          sidebarId: 'examples',
+          position: 'left',
+          label: '实战案例',
+        },
         {to: '/faq', label: 'FAQ', position: 'left'},
         {
           href: 'https://github.com/openai/codex',
@@ -93,6 +105,15 @@ const config: Config = {
     footer: {
       style: 'dark',
       links: [
+        {
+          title: '新手教程',
+          items: [
+            {label: '学习路线', to: '/docs/tutorial/learning-path'},
+            {label: '入口地图', to: '/docs/tutorial/entry-map'},
+            {label: '订阅指南', to: '/docs/tutorial/subscribe'},
+            {label: '第一个任务', to: '/docs/tutorial/first-task'},
+          ],
+        },
         {
           title: '环境准备',
           items: [
@@ -132,6 +153,7 @@ const config: Config = {
         {
           title: '社区',
           items: [
+            {label: '案例库总览', to: '/docs/examples/overview'},
             {label: 'GitHub', href: 'https://github.com/openai/codex'},
             {label: 'Discord', href: 'https://discord.gg/openai'},
             {label: 'FAQ', to: '/faq'},
