@@ -53,10 +53,9 @@ const sidebars: SidebarsConfig = {
   shared: [
     'shared/sandbox',
     'shared/auth',
-    'shared/config',
+    'shared/config-file',
     'shared/mcp',
     'shared/skills',
-    'shared/config-file',
   ],
 };
 

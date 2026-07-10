@@ -41,14 +41,12 @@ codex --approval-mode full-auto
 
 ## 配置文件
 
-`~/.codex/config.json`：
+`~/.codex/config.toml`：
 
-```json
-{
-  "model": "gpt-4.1",
-  "approvalMode": "auto-edit",
-  "sandboxMode": true
-}
+```toml
+model = "gpt-5.5"
+approval_policy = "auto-edit"        # suggest | auto-edit | full-auto
+sandbox_mode = "workspace-write"     # read-only | workspace-write | danger-full-access
 ```
 
 ## 国内 API 中转

@@ -19,24 +19,19 @@ MCP 让 Codex 超越内置的文件操作和命令执行能力，获得：
 
 ## 配置 MCP 服务器
 
-在 `~/.codex/config.json` 中添加 MCP 服务器：
+在 `~/.codex/config.toml` 中添加 MCP 服务器：
 
-```json
-{
-  "mcp_servers": {
-    "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "ghp_..."
-      }
-    },
-    "postgres": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
-    }
-  }
-}
+```toml
+[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+
+[mcp_servers.github.env]
+GITHUB_TOKEN = "ghp_..."
+
+[mcp_servers.postgres]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
 ```
 
 ### 配置字段
@@ -51,40 +46,33 @@ MCP 让 Codex 超越内置的文件操作和命令执行能力，获得：
 
 ### GitHub
 
-```json
-{
-  "github": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-github"],
-    "env": { "GITHUB_TOKEN": "ghp_..." }
-  }
-}
+```toml
+[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+
+[mcp_servers.github.env]
+GITHUB_TOKEN = "ghp_..."
 ```
 
 让 Codex 能够创建 Issue、提交 PR、搜索代码等。
 
 ### PostgreSQL
 
-```json
-{
-  "postgres": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
-  }
-}
+```toml
+[mcp_servers.postgres]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
 ```
 
 让 Codex 直接查询数据库结构和数据。
 
 ### Filesystem
 
-```json
-{
-  "filesystem": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
-  }
-}
+```toml
+[mcp_servers.filesystem]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
 ```
 
 限制 Codex 只能访问指定目录。
@@ -100,7 +88,7 @@ codex "查询数据库中有哪些用户表"
 
 ## 在 App 中使用
 
-Codex App 同样自动加载 `config.json` 中的 MCP 配置。在线程中直接与 MCP 工具交互：
+Codex App 同样自动加载 `config.toml` 中的 MCP 配置。在线程中直接与 MCP 工具交互：
 
 ```
 使用 GitHub 工具，查看最近的 5 个未关闭 Issue 并总结
@@ -109,7 +97,7 @@ Codex App 同样自动加载 `config.json` 中的 MCP 配置。在线程中直�
 ## 安全提示
 
 - MCP 服务器拥有你赋予的权限（如数据库访问、GitHub 操作）
-- **不要在 config.json 中明文存储 Token**，建议使用环境变量引用
+- **不要在 config.toml 中明文存储 Token**，建议使用环境变量引用
 - 为 MCP 服务器配置最小必要权限
 - 定期审查已配置的 MCP 服务器列表
 

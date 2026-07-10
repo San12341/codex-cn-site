@@ -27,5 +27,5 @@ description: 高效使用 Codex CLI 的经验和技巧
 ## 团队协作
 
 - 将 `AGENTS.md` 纳入 git 版本控制
-- 统一团队配置（`.codex/config.json`）
+- 统一团队配置（`.codex/config.toml`）
 - 使用 MCP Server 共享工具

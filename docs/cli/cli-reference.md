@@ -16,10 +16,10 @@ codex [prompt] [options]
 
 | 选项 | 说明 | 默认值 |
 |------|------|--------|
-| `-m, --model` | 模型名称 | gpt-4.1 |
+| `-m, --model` | 模型名称 | gpt-5.5 |
 | `--approval-mode` | 审批模式 | suggest |
 | `--sandbox` | 启用沙箱 | false |
-| `-c, --config` | 配置文件路径 | ~/.codex/config.json |
+| `-c, --config` | 配置文件路径 | ~/.codex/config.toml |
 | `--full-context` | 发送完整项目上下文 | false |
 | `-q, --quiet` | 静默模式 | false |
 

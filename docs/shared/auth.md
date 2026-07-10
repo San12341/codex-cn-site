@@ -40,10 +40,8 @@ codex
 export OPENAI_API_KEY="sk-..."
 
 # 或在配置文件中设置
-# ~/.codex/config.json
-{
-  "api_key": "sk-..."
-}
+# ~/.codex/config.toml
+api_key = "sk-..."
 
 # 启动
 codex
