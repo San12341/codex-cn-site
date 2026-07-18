@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
 title: 案例库总览
-description: 14 个可复现的 Codex 实战案例索引
+description: 15 个可复现的 Codex 实战案例索引
 ---
 
 # 案例库总览
 
-本案例库收录 **14 个可复现的 Codex 实战案例**，全部来自真实使用场景的整理。每个案例都包含完整的：**背景介绍 → 环境准备 → 操作步骤 → 验证方法 → 风险提醒**，照着做就能复现。
+本案例库收录 **15 个可复现的 Codex 实战案例**，全部来自真实使用场景的整理。每个案例都包含完整的：**背景介绍 → 环境准备 → 操作步骤 → 验证方法 → 风险提醒**，照着做就能复现。
 
 ## 按类型分类
 
@@ -16,10 +16,10 @@ description: 14 个可复现的 Codex 实战案例索引
 | **知识库** | Obsidian 配图、飞书 CLI、LLM Wiki、Notion MCP | 让 AI 进出你的知识管理工具，自动整理与创作 |
 | **医学科研** | 临床文献综述 | 用 PICO 框架整理文献、生成可复核证据表 |
 | **浏览器自动化** | Playwright MCP、Chrome 直接控制 | 让 AI 操控浏览器完成搜索、抓取、表单等任务 |
-| **设计协作** | Figma MCP | 读取设计稿，辅助前端还原 |
+| **团队协作** | 飞书 CLI、Lark Coding Agent Bridge | 把 Codex 接入团队协作工具，在群聊中直接使用 |
 | **发布运维** | DKFile 网页发布、云服务器远程修复、GitHub Actions 自动修复 | 把 AI 产物送到线上、远程排障、CI 自愈 |
 
-## 14 个案例清单
+## 15 个案例清单
 
 | 编号 | 案例名 | 核心场景 | 推荐入口 | 验证重点 |
 |------|--------|----------|----------|----------|
@@ -37,6 +37,7 @@ description: 14 个可复现的 Codex 实战案例索引
 | 12 | [Chrome 直接控制](./chrome-browser) | 通过浏览器插件执行网页任务 | Codex App | 浏览器按指令完成搜索/操作 |
 | 13 | [GitHub Actions 自动修复](./github-actions) | CI 失败后自动触发 Codex 修复并开 PR | GitHub Actions | PR 被自动创建且 CI 通过 |
 | 14 | [临床文献综述](./clinical-review) | 整理成可复核证据表 | Codex CLI | 证据表字段齐全、可追溯 |
+| 15 | [Lark Bridge](./lark-bridge) | 把 Codex CLI 桥接到飞书群聊 | Codex CLI + 飞书 | 飞书中收发消息正常 |
 
 ## 怎么选择先看哪个
 

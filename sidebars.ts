@@ -86,6 +86,7 @@ const sidebars: SidebarsConfig = {
     'examples/chrome-browser',
     'examples/github-actions',
     'examples/clinical-review',
+    'examples/lark-bridge',
   ],
 };
 
