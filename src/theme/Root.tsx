@@ -50,7 +50,7 @@ function NavbarScrollSpy() {
     const update = () => {
       const navbar = document.querySelector('.navbar');
       if (!navbar) return;
-      const hero = document.querySelector('.aurora-hero');
+      const hero = document.querySelector('.sign-band');
       // 无 hero 的页面（文档页等）始终不透明
       if (!hero) {
         navbar.classList.add('navbar--solid');
