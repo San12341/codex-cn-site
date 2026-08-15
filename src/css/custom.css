@@ -599,6 +599,94 @@ body {
   height: 20px;
 }
 
+/* ---- 黑色收尾横带 ---- */
+.close-band {
+  background: var(--sign-black);
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+.close-inner {
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.close-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.close-desc {
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.close-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  background: var(--sign-yellow);
+  color: var(--sign-black);
+  font-weight: 700;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 2px solid var(--sign-yellow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.close-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(255, 204, 0, 0.4);
+  text-decoration: none;
+  color: var(--sign-black);
+}
+
+.close-btn--ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.close-btn--ghost:hover {
+  border-color: var(--sign-yellow);
+  color: var(--sign-yellow);
+  box-shadow: 4px 4px 0 rgba(255, 204, 0, 0.25);
+}
+
+.close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.close-fineprint {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+}
+
 /* ---- 响应式 ---- */
 @media (max-width: 996px) {
   .sign-arrow {
@@ -620,6 +708,10 @@ body {
   }
   .departure:first-child {
     border-top: none;
+  }
+  .close-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
@@ -656,7 +748,8 @@ body {
   }
   .gate,
   .gate-arrow,
-  .sign-btn {
+  .sign-btn,
+  .close-btn {
     transition: none;
   }
 }
