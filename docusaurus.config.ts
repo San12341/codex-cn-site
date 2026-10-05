@@ -102,66 +102,6 @@ const config: Config = {
         },
       ],
     },
-    footer: {
-      style: 'dark',
-      links: [
-        {
-          title: '新手教程',
-          items: [
-            {label: '学习路线', to: '/docs/tutorial/learning-path'},
-            {label: '入口地图', to: '/docs/tutorial/entry-map'},
-            {label: '订阅指南', to: '/docs/tutorial/subscribe'},
-            {label: '第一个任务', to: '/docs/tutorial/first-task'},
-          ],
-        },
-        {
-          title: '环境准备',
-          items: [
-            {label: 'Git', to: '/docs/setup/git'},
-            {label: 'Node.js', to: '/docs/setup/nodejs'},
-            {label: 'Python', to: '/docs/setup/python'},
-            {label: 'VS Code', to: '/docs/setup/vscode'},
-          ],
-        },
-        {
-          title: 'Codex CLI',
-          items: [
-            {label: '快速开始', to: '/docs/cli/getting-started'},
-            {label: '安装指南', to: '/docs/cli/installation'},
-            {label: 'CLI 参考', to: '/docs/cli/cli-reference'},
-            {label: '故障排除', to: '/docs/cli/troubleshooting'},
-          ],
-        },
-        {
-          title: 'Codex App',
-          items: [
-            {label: '概览', to: '/docs/app/overview'},
-            {label: '安装指南', to: '/docs/app/installation'},
-            {label: '核心功能', to: '/docs/app/features'},
-            {label: 'Worktree', to: '/docs/app/worktrees'},
-          ],
-        },
-        {
-          title: '核心概念',
-          items: [
-            {label: '安全沙箱', to: '/docs/shared/sandbox'},
-            {label: '认证方式', to: '/docs/shared/auth'},
-            {label: 'MCP 集成', to: '/docs/shared/mcp'},
-            {label: 'Agent Skills', to: '/docs/shared/skills'},
-          ],
-        },
-        {
-          title: '社区',
-          items: [
-            {label: '案例库总览', to: '/docs/examples/overview'},
-            {label: 'GitHub', href: 'https://github.com/openai/codex'},
-            {label: 'Discord', href: 'https://discord.gg/openai'},
-            {label: 'FAQ', to: '/faq'},
-          ],
-        },
-      ],
-      copyright: `© ${new Date().getFullYear()} Codex 中文社区 · 本站为社区维护的非官方文档，OpenAI 和 Codex 是 OpenAI 的商标`,
-    },
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,

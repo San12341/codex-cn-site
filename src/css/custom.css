@@ -18,7 +18,7 @@
   --ifm-code-font-size: 95%;
   --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --ifm-heading-font-weight: 700;
-  --ifm-footer-background-color: #0d0d0d;
+  --ifm-footer-background-color: transparent;
 
   /* 航站楼设计令牌 */
   --sign-yellow: #ffcc00;
@@ -283,6 +283,10 @@ body {
 
 .sign-install-cmd {
   color: #ffffff;
+  /* 覆盖 Infima 全局 code 底色（亮色下 #f6f7f8 浅底 + 白字不可读） */
+  background: transparent;
+  padding: 0;
+  border: none;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.95rem;
   white-space: nowrap;
@@ -837,7 +841,7 @@ body {
   --doc-text-muted:     #9a9a9a;
   --doc-text-dim:       #6e6e6e;
   --doc-link:           #ffcc00;
-  --doc-code-bg:        #0d0d0d;
+  --doc-code-bg:        #1c1c1c;
   --doc-table-hover:    rgba(255, 204, 0, 0.08);
   --doc-h2-rule:        rgba(255, 204, 0, 0.65);
 }
@@ -892,11 +896,20 @@ body {
   box-shadow: 4px 4px 0 rgba(13, 13, 13, 0.08) !important;
   overflow: hidden;
 }
+/* 暗色：页面底同为碳黑，边框提为可见的中性亮灰，避免代码块与页面融为一体 */
+[data-theme='dark'] .theme-code-block {
+  border-color: #3d3d3d !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4) !important;
+}
 .theme-code-block::before { display: none !important; }
 .theme-code-block pre {
   background: var(--doc-code-bg) !important;
   color: #e8e8e8 !important;
 }
+/* 亮色模式下 github 主题把 plain 深色 #393A34 以内联样式打到每行 token-line，
+   使 plain/parameter/key/scalar 等无专属规则的 token 在碳黑底上不可读。
+   行级强制覆盖（stylesheet !important 优先于内联样式）。 */
+.theme-code-block .token-line { color: #e8e8e8 !important; }
 
 /* 代码块右上角按钮组适配黑底 */
 .theme-code-block .buttonGroup button,
@@ -905,11 +918,15 @@ body {
   color: #e8e8e8 !important;
   border: 1px solid #3d3d3d !important;
 }
+[data-theme='dark'] .theme-code-block .buttonGroup button,
+[data-theme='dark'] .codeBlockContainer button {
+  background: #262626 !important;
+}
 
 /* —— 代码语法：恒定黑底终端配色（亮暗一致） —— */
 :root {
-  --code-token-comment:     #8a919e;
-  --code-token-punctuation: #8a919e;
+  --code-token-comment:     #94a3b8;
+  --code-token-punctuation: #94a3b8;
   --code-token-text:        #e8e8e8;
   --code-token-keyword:     #c4b5fd;
   --code-token-function:    #93c5fd;
@@ -942,6 +959,20 @@ body {
 .language-bash .token.command,
 .language-shell .token.command,
 .token.command { color: var(--code-token-text) !important; }
+
+/* github 主题未定义样式的 token 类会带回主题默认深色内联色
+   （如 #032f62 / #36acaa / #393A34），在碳黑底上不可读。
+   兜底：把产物中实际出现的所有 token 类压到浅色终端色板。 */
+.token.builtin, .token.parameter, .token.key, .token.scalar,
+.token.list, .token.table, .token.title, .token.imports,
+.token.assign-left, .token.arrow, .token.method,
+.token.maybe-class-name, .token.for-or-select, .token.code-snippet,
+.token.front-matter-block, .token.interpolation,
+.token.interpolation-punctuation, .token.spread, .token.class-name {
+  color: #e8e8e8 !important;
+}
+.token.interpolation .token.punctuation,
+.token.maybe-class-name { color: #94a3b8 !important; }
 
 /* ---- 表格：FIDS 航班信息板（黑表头 + 黄字） ---- */
 .markdown table {
@@ -1098,16 +1129,17 @@ body {
   box-shadow: 4px 4px 0 rgba(13, 13, 13, 0.06);
 }
 
-/* ---- 页脚：黑色收尾横带 + 黄色顶轨 ---- */
-.footer--dark {
-  --ifm-footer-background-color: #0d0d0d;
-  border-top: 4px solid var(--sign-yellow);
-}
-.footer__title { color: #ffffff; font-weight: 700; }
-.footer__link-item { color: rgba(255, 255, 255, 0.72); }
-.footer__link-item:hover { color: var(--sign-yellow) !important; }
 
-/* ============ 首页审查修复 (round 1 fixes) ============ */
+/* ============ 隐藏纵向滚动条（保留滚动能力） ============ */
+html {
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* 旧 Edge/IE */
+}
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;                   /* Chrome/Safari */
+}
 /* skip-link 修复：避免在移动端右侧边缘竖排溢出 */
 .terminal-home ~ * .skipToContent_fXgn,
 .skipToContent_fXgn {
